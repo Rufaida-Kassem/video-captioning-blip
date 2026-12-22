@@ -12,6 +12,20 @@ Turns a short video into a captioned, narrated one.
 4. Burn the captions into the video with OpenCV and MoviePy
 5. Add a gTTS voiceover over the lowered original audio
 
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Input video] --> B[Sample a frame every 4 s]
+    B --> C[BLIP captioning]
+    C -. optional .-> D[Gemini rewrite]
+    C --> E[Burn subtitles: OpenCV + MoviePy]
+    D --> E
+    E -. optional .-> F[gTTS voiceover mixed with original audio]
+    E --> G[Output video]
+    F --> G
+```
+
 ## Usage
 
 ```bash

@@ -1,0 +1,8 @@
+torch
+transformers
+moviepy==1.0.3
+opencv-python
+Pillow
+numpy
+gTTS
+google-genai
